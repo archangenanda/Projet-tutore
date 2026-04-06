@@ -1,0 +1,108 @@
+library(shiny)
+library(bslib)
+
+# --- Configuration du Thème ---
+# On utilise bslib pour définir les couleurs sombres et le style moderne
+my_theme <- bs_theme(
+  version = 5,
+  bg = "#121212", 
+  fg = "#E0E0E0", 
+  primary = "#CCFF00", # Le vert/jaune fluo pour le bouton
+  base_font = font_google("Inter")
+)
+
+ui <- fluidPage(
+  theme = my_theme,
+  
+  # CSS Personnalisé pour l'aspect "Scientifique"
+  tags$head(
+    tags$style(HTML("
+      body {
+        /* Arrière-plan avec dégradé sombre pour simuler le smog de Douala */
+        background: linear-gradient(135deg, #0f0f0f 30%, #2c3e50 100%);
+        height: 100vh;
+      }
+      .login-container {
+        max-width: 450px;
+        margin: 80px auto;
+        padding: 40px;
+        background: rgba(30, 30, 30, 0.85);
+        border-radius: 4px;
+        border-left: 3px solid #CCFF00; /* Ligne de rappel de couleur */
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+      }
+      .app-title {
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 5px;
+      }
+      .scientific-footer {
+        font-size: 0.8rem;
+        color: #777;
+        margin-top: 30px;
+        border-top: 1px solid #333;
+        padding-top: 15px;
+      }
+      .btn-submit {
+        background-color: #CCFF00 !important;
+        color: #000 !important;
+        font-weight: bold;
+        text-transform: uppercase;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        margin-top: 20px;
+      }
+      /* Style pour les molécules en fond (optionnel) */
+      .bg-molecule {
+        position: absolute;
+        top: 20%;
+        right: 10%;
+        font-size: 150px;
+        color: rgba(204, 255, 0, 0.03);
+        z-index: -1;
+      }
+    "))
+  ),
+  
+  # Elément décoratif en arrière-plan (HCHO = Formaldéhyde)
+  div(class = "bg-molecule", "CH₂O"),
+  
+  # Boîte de connexion principale
+  div(class = "login-container",
+      
+      # Header : Logo DAW
+      div(style = "margin-bottom: 30px;",
+          h3(class = "app-title", "DAW"),
+          span("DOUALA AIR WATCH", style="color: #CCFF00; font-size: 0.7rem; letter-spacing: 2px;")
+      ),
+      
+      h4("Douala : Impact de la Combustion Informelle", style="margin-bottom: 25px;"),
+      
+      # Formulaire
+      div(style="display: flex; gap: 10px;",
+          textInput("nom", NULL, placeholder = "Nom", width = "50%"),
+          textInput("prenom", NULL, placeholder = "Prénom", width = "50%")
+      ),
+      
+      textInput("email", NULL, placeholder = "Email institutionnel", width = "100%"),
+      
+      passwordInput("password", NULL, placeholder = "Mot de passe", width = "100%"),
+      
+      tags$small("Sécurité : Le mot de passe doit être crypté.", style="color: #555;"),
+      
+      # Bouton principal
+      actionButton("login", "Valider & Accéder aux Analyses", class = "btn-submit"),
+      
+      # Footer Scientifique
+      div(class = "scientific-footer",
+          p(tags$strong("Focus :"), "Analyse des COV (Benzène, Toluène) et Formaldéhydes issus de la combustion urbaine à Douala.")
+      )
+  )
+)
+
+server <- function(input, output, session) {
+  # Logique de connexion ici
+}
+
+shinyApp(ui, server)
